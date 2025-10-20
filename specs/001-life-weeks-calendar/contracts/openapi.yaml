@@ -1,0 +1,70 @@
+openapi: 3.1.0
+info:
+  title: Life Weeks Local Controller
+  version: 0.1.0
+  description: Local-only controller contract for future parity (no server in MVP)
+paths:
+  /profile:
+    get:
+      summary: Get local user profile
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+    put:
+      summary: Set local user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      responses:
+        '204':
+          description: Saved
+  /weeks:
+    get:
+      summary: Compute life weeks for current profile
+      responses:
+        '200':
+          description: Array of weeks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LifeWeek'
+components:
+  schemas:
+    UserProfile:
+      type: object
+      required: [ birthDate, lifeExpectancyYears, weekStartDay ]
+      properties:
+        birthDate:
+          type: string
+          format: date
+        lifeExpectancyYears:
+          type: integer
+          minimum: 1
+          maximum: 130
+        weekStartDay:
+          type: string
+          enum: [ Monday, Sunday ]
+    LifeWeek:
+      type: object
+      required: [ index, startDate, endDate, status ]
+      properties:
+        index:
+          type: integer
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [ past, current, future ]

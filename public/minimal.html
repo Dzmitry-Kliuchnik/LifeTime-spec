@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimal Test</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 40px;
+      background: #f5f5f5;
+    }
+    .test { 
+      background: white; 
+      padding: 20px; 
+      border: 2px solid #007acc;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="test">
+    <h1>🧪 Minimal Test Page</h1>
+    <p>If you can see this, the server is working!</p>
+    <div id="js-test" style="background: yellow; padding: 10px;">JavaScript not executed yet...</div>
+  </div>
+  
+  <script>
+    document.getElementById('js-test').innerHTML = '✅ JavaScript is working!';
+    console.log('✅ Minimal test page loaded successfully');
+  </script>
+</body>
+</html>
